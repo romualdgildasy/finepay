@@ -153,7 +153,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                         style: TextStyle(
                             fontFamily: "Inter",
                             color: AppColors.textSecondary,
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.w400,
                           )
                         ),
                         TextSpan(

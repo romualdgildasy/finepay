@@ -1,7 +1,6 @@
-import 'dart:ffi';
-
 import 'package:finepay/animated_illustration.dart';
 import 'package:finepay/constante.dart';
+import 'package:finepay/create_account_screen.dart';
 import 'package:flutter/material.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -39,12 +38,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void _next() {
     if (isLastpage) {
+      _navigateToCreateAccount();
     } else {
       _controller.nextPage(
-        duration: Duration(milliseconds: 400), 
+        duration: Duration(milliseconds: 400),
         curve: Curves.easeInOutCubic,
       );
     }
+  }
+
+  void _navigateToCreateAccount() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => CreateAccountScreen()),
+    );
   }
 
   @override

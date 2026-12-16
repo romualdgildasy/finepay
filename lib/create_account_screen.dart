@@ -1,4 +1,5 @@
 import 'package:finepay/constante.dart';
+import 'package:finepay/login_screen.dart';
 import 'package:flutter/material.dart';
 
 class CreateAccountScreen extends StatefulWidget {
@@ -51,8 +52,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
 
               _label('Email or phone'),
               MyInputField(hint: "Enter email or phone number"),
-              const SizedBox(height: AppRadius.md),
 
+              const SizedBox(height: AppRadius.md),
               //Input du mot de passe
               _label("Password"),
               MyInputField(
@@ -90,13 +91,13 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                 width: double.infinity,
                 height: 54,
                 child: ElevatedButton(
-                  onPressed: (){}, 
+                  onPressed: () {},
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primaryBrown,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(AppRadius.button),
-                    )
+                    ),
                   ),
                   child: Text(
                     "Create An Account",
@@ -106,7 +107,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                       fontWeight: FontWeight.w600,
                       color: Colors.white,
                     ),
-                  )
+                  ),
                 ),
               ),
 
@@ -141,20 +142,23 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               const SizedBox(height: AppSpacing.xl),
               Center(
                 child: GestureDetector(
-                  onTap: () {},
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context)=>LoginScreen()),
+                    );
+                  },
                   child: RichText(
                     text: const TextSpan(
-                      style: TextStyle(
-                        fontFamily: "Inter",
-                        fontSize: 14,  
-                      ),
+                      style: TextStyle(fontFamily: "Inter", fontSize: 14),
                       children: [
-                        TextSpan(text: "Already have an account?",
-                        style: TextStyle(
+                        TextSpan(
+                          text: "Already have an account?",
+                          style: TextStyle(
                             fontFamily: "Inter",
                             color: AppColors.textSecondary,
                             fontWeight: FontWeight.w400,
-                          )
+                          ),
                         ),
                         TextSpan(
                           text: "Login",
@@ -165,11 +169,10 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                           ),
                         ),
                       ],
-                    )
+                    ),
                   ),
+                ),
               ),
-              )
-              
             ],
           ),
         ),
@@ -179,17 +182,15 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
 
   Container _socialIcon(String imagePath) {
     return Container(
-                  height: 52,
-                  width: 52,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                    boxShadow: const [AppShadow.soft],
-                  ),
-                  child: Center(child: Image.asset(imagePath,height: 22),
-                  
-                  ),
-                );
+      height: 52,
+      width: 52,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        shape: BoxShape.circle,
+        boxShadow: const [AppShadow.soft],
+      ),
+      child: Center(child: Image.asset(imagePath, height: 22)),
+    );
   }
 
   Padding _label(String text) {

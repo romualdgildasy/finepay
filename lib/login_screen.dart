@@ -156,7 +156,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       style: TextStyle(fontFamily: "Inter", fontSize: 14),
                       children: [
                         TextSpan(
-                          text: "Don't have an account?",
+                          text: "Don't have an account?  ",
                           style: TextStyle(
                             fontFamily: "Inter",
                             color: AppColors.textSecondary,

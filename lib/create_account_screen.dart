@@ -77,7 +77,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               // texte apres le formulaire
               const SizedBox(height: AppRadius.md),
               const Text(
-                "By starting my application, I agree to Financer's Terms of service and Privacy Policy",
+                "By starting my application, I agree to Financer's Terms of service and Privacy Policy  ",
                 style: TextStyle(
                   fontFamily: "Inter",
                   fontSize: 12,
@@ -153,7 +153,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                       style: TextStyle(fontFamily: "Inter", fontSize: 14),
                       children: [
                         TextSpan(
-                          text: "Already have an account?",
+                          text: "Already have an account?  ",
                           style: TextStyle(
                             fontFamily: "Inter",
                             color: AppColors.textSecondary,

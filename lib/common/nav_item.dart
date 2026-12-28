@@ -1,7 +1,7 @@
 import 'package:finepay/constante.dart';
 import 'package:flutter/material.dart';
 
-class NavItem extends StatefulWidget {
+class NavItem extends StatelessWidget {
   const NavItem({
     super.key,
     required this.icon,
@@ -16,26 +16,21 @@ class NavItem extends StatefulWidget {
   final void Function()? onTap;
 
   @override
-  State<NavItem> createState() => _NavItemState();
-}
-
-class _NavItemState extends State<NavItem> {
-  @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: widget.onTap,
+      onTap: onTap,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            widget.icon, 
-            color: widget.active ?AppColors.primaryBrown : AppColors.textSecondary
+            icon, 
+            color: active ? AppColors.primaryBrown : AppColors.textSecondary
           ),
           Text(
-            widget.label,
+            label,
               style: TextStyle(
                 fontSize: 12,
-                color: widget.active ?AppColors.primaryBrown : AppColors.textSecondary
+                color: active ?AppColors.primaryBrown : AppColors.textSecondary
               ),
           )
         ],
